@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Fabric Dimension Measurement</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>📏 Fabric Measurement</h1>
+            <p class="subtitle">Precision measurement down to mm</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Camera View -->
+            <div class="camera-container">
+                <video id="cameraFeed" autoplay playsinline></video>
+                <canvas id="overlayCanvas"></canvas>
+                <canvas id="processingCanvas" style="display: none;"></canvas>
+
+                <!-- Measurement Overlay -->
+                <div class="measurement-overlay" id="measurementOverlay">
+                    <div class="measurement-line horizontal" id="widthLine"></div>
+                    <div class="measurement-line vertical" id="lengthLine"></div>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <!-- Status Display -->
+                <div class="status-card" id="statusCard">
+                    <div class="status-indicator" id="statusIndicator"></div>
+                    <span id="statusText">Camera not started</span>
+                </div>
+
+                <!-- Calibration Section -->
+                <div class="card calibration-card">
+                    <h3>📐 Calibration</h3>
+                    <p class="info-text">Place a reference object (e.g., A4 paper: 210mm width) in view</p>
+                    <div class="input-group">
+                        <label for="referenceSize">Reference Width (mm):</label>
+                        <input type="number" id="referenceSize" value="210" step="0.1" min="1">
+                    </div>
+                    <button class="btn btn-secondary" id="calibrateBtn">Calibrate</button>
+                    <div class="calibration-status" id="calibrationStatus">
+                        <span>Not calibrated</span>
+                    </div>
+                </div>
+
+                <!-- Measurement Controls -->
+                <div class="card measurement-card">
+                    <h3>📊 Measurement</h3>
+                    <div class="measurement-mode">
+                        <label>
+                            <input type="radio" name="measureMode" value="auto" checked>
+                            Auto Detect
+                        </label>
+                        <label>
+                            <input type="radio" name="measureMode" value="manual">
+                            Manual Select
+                        </label>
+                    </div>
+                    <button class="btn btn-primary" id="measureBtn">Measure Fabric</button>
+                </div>
+
+                <!-- Results Display -->
+                <div class="card results-card" id="resultsCard" style="display: none;">
+                    <h3>📋 Results</h3>
+                    <div class="result-row">
+                        <span class="result-label">Length:</span>
+                        <span class="result-value" id="lengthValue">--</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Width:</span>
+                        <span class="result-value" id="widthValue">--</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Area:</span>
+                        <span class="result-value" id="areaValue">--</span>
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn btn-small" id="saveBtn">Save</button>
+                        <button class="btn btn-small" id="exportBtn">Export CSV</button>
+                        <button class="btn btn-small" id="clearBtn">Clear</button>
+                    </div>
+                </div>
+
+                <!-- Measurement History -->
+                <div class="card history-card">
+                    <h3>📜 History</h3>
+                    <div class="history-list" id="historyList">
+                        <p class="empty-state">No measurements yet</p>
+                    </div>
+                </div>
+
+                <!-- Camera Controls -->
+                <div class="camera-controls">
+                    <button class="btn btn-success" id="startCameraBtn">Start Camera</button>
+                    <button class="btn btn-danger" id="stopCameraBtn" style="display: none;">Stop Camera</button>
+                    <button class="btn btn-secondary" id="switchCameraBtn">Switch Camera</button>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="card instructions-card">
+                <h3>ℹ️ Instructions</h3>
+                <ol>
+                    <li><strong>Start Camera:</strong> Tap "Start Camera" button</li>
+                    <li><strong>Calibrate:</strong> Place reference object (A4 paper recommended) and tap "Calibrate"</li>
+                    <li><strong>Position Fabric:</strong> Ensure fabric roll is fully visible in frame</li>
+                    <li><strong>Measure:</strong> Tap "Measure Fabric" to get dimensions</li>
+                    <li><strong>Save:</strong> Review and save measurements to history</li>
+                </ol>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Fabric Checking Machine v1.0</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/imageProcessing.js"></script>
+    <script src="js/calibration.js"></script>
+    <script src="js/measurement.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
